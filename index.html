@@ -3,240 +3,82 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RB Associés</title>
-<meta name="description" content="RB Associés — bureau de conseil et d'ingénierie, Suisse. Site en préparation." />
+<title>RB Associés — Stay Tuned</title>
+<meta name="description" content="RB Associés — site en préparation." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23000%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 font-family=%22Georgia,serif%22 fill=%22%23fff%22 text-anchor=%22middle%22>R</text></svg>" />
 <style>
-  @media (prefers-color-scheme: light){
-    :root{ --bg:#0a0a0a; }
-  }
-  :root{
-    --bg: #0a0a0a;
-    --line: rgba(255,255,255,0.14);
-    --line-strong: rgba(255,255,255,0.28);
-    --white: #f4f4f2;
-    --gray: #8a8a86;
-    --gray-dim: #5c5c58;
-  }
-  *{ box-sizing: border-box; }
+  *{ margin:0; padding:0; box-sizing:border-box; }
   html, body{
-    margin:0;
-    padding:0;
-    background: var(--bg);
-    color: var(--white);
+    height:100%;
+    background:#000;
   }
   body{
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* faint paper-like grain, static, not animated */
-  body::after{
-    content:"";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .frame{
-    position: fixed;
-    inset: 22px;
-    border: 1px solid var(--line);
-    pointer-events: none;
-  }
-  .mark{
-    position: fixed;
-    width: 11px;
-    height: 11px;
-    pointer-events: none;
-  }
-  .mark::before, .mark::after{
-    content:"";
-    position:absolute;
-    background: var(--line-strong);
-  }
-  .mark::before{ width:100%; height:1px; top:50%; left:0; }
-  .mark::after{ width:1px; height:100%; left:50%; top:0; }
-  .mark.tl{ top: 22px; left: 22px; transform: translate(-50%,-50%); }
-  .mark.tr{ top: 22px; right: 22px; transform: translate(50%,-50%); }
-  .mark.bl{ bottom: 22px; left: 22px; transform: translate(-50%,50%); }
-  .mark.br{ bottom: 22px; right: 22px; transform: translate(50%,50%); }
-
-  header{
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 44px 56px 0;
-  }
-
-  .wordmark{
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 15px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .status{
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--gray);
-  }
-
-  main{
-    position: relative;
-    z-index: 1;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 0 56px;
-  }
-
-  .eyebrow{
-    font-size: 11px;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin: 0 0 28px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap: 44px;
+    min-height:100vh;
+    font-family: "Helvetica Neue", Arial, sans-serif;
   }
 
   h1{
     font-family: Georgia, "Times New Roman", serif;
     font-weight: 400;
-    font-style: normal;
-    font-size: clamp(2.6rem, 7vw, 6rem);
-    line-height: 1.04;
-    letter-spacing: -0.01em;
-    margin: 0 0 32px;
-    max-width: 16ch;
-  }
-
-  .lede{
-    max-width: 46ch;
-    font-size: clamp(0.95rem, 1.6vw, 1.05rem);
-    line-height: 1.7;
-    color: var(--gray);
-    font-weight: 300;
-    margin: 0 0 64px;
-  }
-
-  .rule{
-    width: 100%;
-    height: 1px;
-    background: var(--line);
-    margin-bottom: 40px;
-  }
-
-  .meta{
-    display: grid;
-    grid-template-columns: repeat(3, auto);
-    gap: 64px;
-  }
-
-  .meta-item dt{
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    font-size: clamp(2.6rem, 9vw, 6.5rem);
+    letter-spacing: 0.06em;
+    color: #f5f5f5;
     text-transform: uppercase;
-    color: var(--gray-dim);
-    margin: 0 0 10px;
   }
 
-  .meta-item dd{
-    margin: 0;
-    font-size: 0.95rem;
-    letter-spacing: 0.01em;
+  .loader{
+    display:flex;
+    gap: 12px;
   }
 
-  .meta-item a{
-    color: var(--white);
+  .loader span{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #6b6b6b;
+    animation: blink 1.4s infinite ease-in-out both;
+  }
+
+  .loader span:nth-child(1){ animation-delay: -0.28s; }
+  .loader span:nth-child(2){ animation-delay: -0.14s; }
+  .loader span:nth-child(3){ animation-delay: 0s; }
+
+  @keyframes blink{
+    0%, 80%, 100% { background: #3a3a3a; transform: scale(0.85); }
+    40% { background: #f5f5f5; transform: scale(1); }
+  }
+
+  a{
+    color: #9a9a9a;
     text-decoration: none;
-    border-bottom: 1px solid var(--line-strong);
-    padding-bottom: 1px;
-    transition: opacity 0.15s ease;
-  }
-  .meta-item a:hover{ opacity: 0.65; }
-
-  footer{
-    position: relative;
-    z-index: 1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 56px 44px;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    color: var(--gray-dim);
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
-  @media (max-width: 720px){
-    .frame{ inset: 14px; }
-    .mark.tl, .mark.bl{ left: 14px; }
-    .mark.tr, .mark.br{ right: 14px; }
-    .mark.tl, .mark.tr{ top: 14px; }
-    .mark.bl, .mark.br{ bottom: 14px; }
-    header{ padding: 30px 24px 0; }
-    main{ padding: 0 24px; }
-    footer{ padding: 0 24px 30px; flex-direction: column; gap: 8px; align-items: flex-start; }
-    .meta{ grid-template-columns: 1fr; gap: 24px; }
-    h1{ max-width: none; }
+  a:hover{
+    color: #f5f5f5;
+    border-color: #6b6b6b;
   }
 </style>
 </head>
 <body>
 
-  <div class="frame"></div>
-  <div class="mark tl"></div>
-  <div class="mark tr"></div>
-  <div class="mark bl"></div>
-  <div class="mark br"></div>
+  <h1>Stay Tuned</h1>
 
-  <header>
-    <div class="wordmark">RB Associés</div>
-    <div class="status">Site en préparation</div>
-  </header>
+  <div class="loader" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
 
-  <main>
-    <p class="eyebrow">Conseil &amp; Ingénierie — Suisse</p>
-    <h1>Un nouveau site, en cours de construction.</h1>
-    <p class="lede">
-      RB Associés prépare la refonte de son site. En attendant, notre équipe reste
-      joignable directement par courriel pour toute demande.
-    </p>
+  <a href="mailto:contact@rb-conseils.ch">contact@rb-conseils.ch</a>
 
-    <div class="rule"></div>
-
-    <dl class="meta">
-      <div class="meta-item">
-        <dt>Contact</dt>
-        <dd><a href="mailto:contact@rb-conseils.ch">contact@rb-conseils.ch</a></dd>
-      </div>
-      <div class="meta-item">
-        <dt>Activité</dt>
-        <dd>Conseil, design &amp; ingénierie</dd>
-      </div>
-      <div class="meta-item">
-        <dt>Localisation</dt>
-        <dd>Suisse</dd>
-      </div>
-    </dl>
-  </main>
-
-  <footer>
-    <span>&copy; <span id="year"></span> RB Associés</span>
-    <span>Tous droits réservés</span>
-  </footer>
-
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
 </body>
 </html>
