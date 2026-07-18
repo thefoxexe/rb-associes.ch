@@ -2,33 +2,46 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>RB Associés — Stay Tuned</title>
 <meta name="description" content="RB Associés — site en préparation." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23000%22/><text x=%2250%22 y=%2268%22 font-size=%2254%22 font-family=%22Georgia,serif%22 fill=%22%23fff%22 text-anchor=%22middle%22>R</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet" />
 <style>
   *{ margin:0; padding:0; box-sizing:border-box; }
+
   html, body{
-    height:100%;
-    background:#000;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background: #000;
   }
+
   body{
+    position: fixed;
+    inset: 0;
     display:flex;
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    gap: 44px;
-    min-height:100vh;
+    gap: 48px;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
     font-family: "Helvetica Neue", Arial, sans-serif;
   }
 
   h1{
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: "Italiana", Georgia, serif;
     font-weight: 400;
-    font-size: clamp(2.6rem, 9vw, 6.5rem);
-    letter-spacing: 0.06em;
+    font-size: clamp(2.8rem, 10vw, 7.5rem);
+    letter-spacing: 0.12em;
     color: #f5f5f5;
     text-transform: uppercase;
+    text-align: center;
+    padding: 0 20px;
   }
 
   .loader{
